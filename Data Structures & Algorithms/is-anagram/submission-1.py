@@ -1,16 +1,23 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        sDict = {}
-        tDict = {}
+        s_freq={}
 
         for i in s:
-            sDict[i] = sDict.get(i,0)+1
+            if i in s_freq:
+                s_freq[i] += 1
+            else:
+                s_freq[i] = 1
         
         for i in t:
-            tDict[i] = tDict.get(i,0)+1
-        
-        if sDict == tDict:
-            return True
-        
-        return False
+            if i in s_freq:
+                s_freq[i] -= 1
+            else:
+                return False
+            
 
+        for i in s_freq:
+            if s_freq[i] != 0:
+                return False
+        
+        return True
+        

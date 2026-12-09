@@ -1,26 +1,22 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s) != len(t):
-            return False
-        
-        Smap= {}
-        Tmap= {}
+        # make a hashmap, then won't i need a double loop nope
+        # i am stuck can i sort ? that's nlongn
 
-        for letter in s:
-            if letter not in Smap :
-                Smap[letter] = 1
-            else:
-                Smap[letter] += 1
+        s_freq={}
+        t_freq={}
+
+        for i in s:
+            if i not in s_freq:
+                s_freq[i]=0
+            s_freq[i] += 1
         
-        for letter in t:
-            if letter not in Tmap :
-                Tmap[letter] = 1
-            else:
-                Tmap[letter] += 1
+        for j in t:
+            if j not in t_freq:
+                t_freq[j]=0
+            t_freq[j] += 1
         
-        if Smap == Tmap:
+        if s_freq == t_freq :
             return True
-        
         return False
-        
-        
+            
